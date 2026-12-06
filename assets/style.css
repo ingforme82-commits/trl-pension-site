@@ -1,0 +1,74 @@
+/* TRL Pension — trlab.net 계열(남색·글꼴) + 청록 강조색, 금색은 로고 점에만 (CMO v0.2 6.5) */
+:root{
+  --navy:#0f1b2d; --navy2:#16263d; --ink:#1d2433; --sub:#5b6474; --line:#e6e8ee;
+  --bg:#ffffff; --bg2:#f6f7fa; --gold:#c9963a;
+  --teal:#2f7d7a; --teal-bg:#e8f3f2;
+  --up:#d23f3f; --down:#2f63c7; --warn:#d98a1c; --fail:#c0392b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:var(--ink);background:var(--bg2);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{background:linear-gradient(160deg,var(--navy) 0,var(--navy2) 100%);color:#fff}
+.top-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.logo{color:#fff;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.3px}
+.logo .dot{color:var(--gold)}
+.logo b{color:#7fd1cc;font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+nav a{color:#dfe6f0;text-decoration:none;font-size:15px;opacity:.9}
+nav a.on,nav a:hover{color:#7fd1cc;opacity:1}
+nav a.ext{font-size:12px;opacity:.7}
+.band{background:#fff;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub);padding:6px 0}
+.band-msg{color:var(--warn);margin-top:2px}
+main{padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0 10px}
+h2{font-size:18px;margin:26px 0 10px}
+h3{font-size:16px;margin:0}
+section{margin-bottom:8px}
+.sec-h,.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--sub);font-weight:400}
+.dim{color:#9aa1ad}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:16px}
+.regime-card .basis{font-size:13px;margin:8px 0 2px}
+.regime{display:inline-block;font-weight:800;font-size:15px;padding:2px 12px;border-radius:999px;border:2px solid}
+.regime.up{color:var(--up);border-color:var(--up);background:#fdeeee}
+.regime.down{color:var(--down);border-color:var(--down);background:#edf2fc}
+.regime.flat{color:var(--sub);border-color:#aab0bb;background:#f3f4f6}
+.regime.hold{color:#7b8190;border-color:#c9cdd4;border-style:dashed;background:#fff}
+.regime.warn-on{color:var(--warn);border-color:var(--warn);background:#fdf4e6}
+.regime.warn-off{color:var(--sub);border-color:#c9cdd4;background:#fff}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.badge.ok{color:var(--sub);border-color:var(--line)}
+.badge.late{color:var(--warn);border-color:var(--warn)}
+.badge.fail{color:var(--fail);border-color:var(--fail)}
+.badge.prep{color:var(--sub);border-color:#aab0bb;background:repeating-linear-gradient(45deg,#fff,#fff 4px,#f1f2f5 4px,#f1f2f5 8px)}
+.badge.research{color:var(--teal);border-color:var(--teal);background:var(--teal-bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .k{font-size:13px;color:var(--sub)}
+.kpi .v{font-size:20px;font-weight:800}
+.pos{color:var(--up)} .neg{color:var(--down)}
+.facts{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 30px;margin:0}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:#f3f5f8;font-size:12px;color:var(--sub);font-weight:700}
+tr.sub td{border-bottom:1px solid var(--line);padding-top:0;white-space:normal}
+tr:has(+tr.sub) th,tr:has(+tr.sub) td{border-bottom:none}
+.src{font-size:11px;color:var(--sub)}
+td.num{font-weight:700}
+.banner{background:var(--teal-bg);border:1px solid var(--teal);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.seg{display:block;height:100%}
+.c1,.legend .c1{background:#1f5f5c}.c2,.legend .c2{background:#2f7d7a}.c3,.legend .c3{background:#6fb3ae}.c4,.legend .c4{background:#a9d4d0}.c5,.legend .c5{background:#d9e2e8}
+.legend{list-style:none;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.range{position:relative;height:8px;background:linear-gradient(90deg,#e8f3f2,#f6d7b0);border-radius:4px;margin:10px 0 4px}
+.range span{position:absolute;top:-4px;width:4px;height:16px;background:var(--navy);margin-left:-2px}
+.foot{background:var(--navy);color:#c7cfdb;font-size:13px;padding:18px 0}
+.foot a{color:#7fd1cc}
+.foot p{margin:4px 0}
+@media (max-width:600px){h1{font-size:19px}th,td{padding:7px 8px;font-size:13px}.kpi .v{font-size:18px}}

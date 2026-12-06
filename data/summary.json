@@ -1,0 +1,1303 @@
+{
+ "generated_at": "2026-12-06T23:33:41+09:00",
+ "collected_at": "2026-12-06T23:33:25+09:00",
+ "overall": "partial",
+ "delayed": [
+  "S&P500",
+  "나스닥100",
+  "미국 2년",
+  "미국 10년",
+  "미국 3개월",
+  "달러지수(연준 광의)",
+  "WTI 유가",
+  "VIX"
+ ],
+ "warnings": [
+  {
+   "name": "변동성 경고",
+   "rule": "VIX 상승 추세 + 10년 분포 상위 30%",
+   "on": null
+  },
+  {
+   "name": "달러 강세 경고",
+   "rule": "달러지수(연준 광의) 또는 원/달러가 상승 추세 + 10년 분포 상위 30%",
+   "on": null
+  },
+  {
+   "name": "장단기 금리 역전",
+   "rule": "미국 10년 − 2년 < 0",
+   "on": null
+  },
+  {
+   "name": "유가 급등",
+   "rule": "WTI 상승 추세 + 10년 분포 상위 30%",
+   "on": null
+  }
+ ],
+ "model": {
+  "regions": {
+   "KR": 0.3,
+   "US": 0.7
+  },
+  "regimes": {
+   "KR": "하락",
+   "US": "판정 보류"
+  },
+  "stages": {
+   "KR": 3,
+   "US": null
+  },
+  "ok": false,
+  "weights": null
+ },
+ "items": {
+  "kospi": {
+   "id": "kospi",
+   "name": "코스피",
+   "group": "index",
+   "source": "한국은행 ECOS 802Y001(원천: 한국거래소)",
+   "publish_value": false,
+   "publish_change": true,
+   "unit": "",
+   "note": "국내 국면 판정 지수. 코스피200은 KRX Open API 승인 전이라 코스피로 대신 표시",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.05014615087699592,
+    "w1": 0.06629194740097,
+    "m1": -0.07780886026953793,
+    "ytd": 0.24379177868951651
+   },
+   "regime": {
+    "raw": "neutral",
+    "confirmed": "down",
+    "transitions": [
+     {
+      "date": "2016-11-02",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2016-12-16",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2017-01-20",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2017-04-14",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2017-05-19",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2017-08-04",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2017-09-22",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2017-12-08",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2018-01-26",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2018-02-07",
+      "from": "상승",
+      "to": "하락"
+     },
+     {
+      "date": "2018-03-16",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2018-03-29",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2018-04-27",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2018-05-09",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2018-06-08",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2018-06-14",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2018-08-31",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2018-09-07",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2019-01-18",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-04-12",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2019-05-08",
+      "from": "상승",
+      "to": "하락"
+     },
+     {
+      "date": "2019-06-14",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-07-03",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2019-09-06",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-11-15",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2020-02-27",
+      "from": "상승",
+      "to": "하락"
+     },
+     {
+      "date": "2020-04-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2020-06-12",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2020-09-29",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2020-11-13",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2021-02-19",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2021-04-09",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2021-05-21",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2021-06-18",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2021-07-30",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2021-09-28",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2021-12-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2021-12-20",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-03-25",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-04-07",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-05-27",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-06-10",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-07-29",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-08-23",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-11-04",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2023-02-03",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2023-03-10",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2023-04-07",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2023-05-12",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2023-06-16",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2023-08-11",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2023-09-26",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2023-11-17",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2023-12-28",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2024-04-12",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2024-05-17",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2024-07-26",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2024-08-05",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2025-01-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2025-02-03",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2025-03-07",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2025-04-08",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2025-05-09",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2025-06-13",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2025-11-21",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2026-01-02",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2026-03-13",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2026-04-17",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2026-07-03",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2026-07-29",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2026-08-28",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2026-10-13",
+      "from": "중립",
+      "to": "하락"
+     }
+    ],
+    "since": "2026-10-13",
+    "detail": {
+     "above200": false,
+     "above60": false,
+     "slope60_up": false,
+     "above20": true,
+     "above5": false
+    }
+   }
+  },
+  "kosdaq": {
+   "id": "kosdaq",
+   "name": "코스닥",
+   "group": "index",
+   "source": "한국은행 ECOS 802Y001(원천: 한국거래소)",
+   "publish_value": false,
+   "publish_change": true,
+   "unit": "",
+   "note": "표시용",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.059169719492679795,
+    "w1": 0.0033850971099733673,
+    "m1": -0.004979369186656535,
+    "ytd": -0.23132030211676236
+   },
+   "regime": {
+    "raw": "neutral",
+    "confirmed": "neutral",
+    "transitions": [
+     {
+      "date": "2016-12-23",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2017-01-24",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2017-02-24",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2017-03-20",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2017-04-21",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2017-05-26",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2017-07-14",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2017-08-14",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2017-09-15",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2017-10-27",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2017-12-15",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2018-01-19",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2018-02-23",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2018-04-20",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2018-05-25",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2018-07-02",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2018-08-31",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2018-10-08",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2018-11-23",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2018-12-06",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2019-01-18",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-04-12",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2019-05-13",
+      "from": "상승",
+      "to": "하락"
+     },
+     {
+      "date": "2019-06-14",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-06-25",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2019-08-30",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-09-25",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2019-10-25",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2019-12-06",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2020-01-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2020-02-03",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2020-04-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2020-05-22",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2020-09-29",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2020-11-27",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2021-02-05",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2021-04-23",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2021-08-20",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2021-09-17",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2021-10-01",
+      "from": "상승",
+      "to": "하락"
+     },
+     {
+      "date": "2021-11-05",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2021-11-10",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2021-12-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2021-12-20",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-03-11",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-03-14",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-04-15",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-04-25",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-06-03",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-06-10",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-07-22",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-08-22",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2022-11-04",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2022-11-28",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2023-01-06",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2023-02-17",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2023-04-28",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2023-06-02",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2023-07-07",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2023-08-04",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2023-09-22",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2023-09-26",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2023-11-17",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2024-01-05",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2024-02-02",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2024-02-06",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2024-03-08",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2024-04-09",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2024-05-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2024-05-21",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2024-06-21",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2024-06-24",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2024-09-27",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2024-10-18",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2025-01-10",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2025-04-07",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2025-05-09",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2025-05-19",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2025-06-20",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2025-07-18",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2025-08-29",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2025-10-10",
+      "from": "중립",
+      "to": "상승"
+     },
+     {
+      "date": "2026-04-10",
+      "from": "상승",
+      "to": "중립"
+     },
+     {
+      "date": "2026-06-08",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2026-08-14",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2026-09-01",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2026-10-02",
+      "from": "하락",
+      "to": "중립"
+     },
+     {
+      "date": "2026-11-04",
+      "from": "중립",
+      "to": "하락"
+     },
+     {
+      "date": "2026-12-04",
+      "from": "하락",
+      "to": "중립"
+     }
+    ],
+    "since": "2026-12-04",
+    "detail": {
+     "above200": false,
+     "above60": false,
+     "slope60_up": false,
+     "above20": true,
+     "above5": false
+    }
+   }
+  },
+  "sp500": {
+   "id": "sp500",
+   "name": "S&P500",
+   "group": "index",
+   "source": "S&P Dow Jones Indices, S&P 500(FRED 경유)",
+   "publish_value": false,
+   "publish_change": false,
+   "unit": "",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-03",
+   "lag": 1,
+   "state": "failed",
+   "usable": false,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {}
+  },
+  "ndx": {
+   "id": "ndx",
+   "name": "나스닥100",
+   "group": "index",
+   "source": "Nasdaq, NASDAQ-100(FRED 경유)",
+   "publish_value": false,
+   "publish_change": false,
+   "unit": "",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "failed",
+   "usable": false,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {}
+  },
+  "kospi200": {
+   "id": "kospi200",
+   "name": "코스피200",
+   "group": "index",
+   "source": "KRX Open API(승인 전)",
+   "publish_value": false,
+   "publish_change": true,
+   "unit": "",
+   "note": "준비 중 — 무료 공식 출처(KRX Open API) 이용 승인 전",
+   "fetched_at": null,
+   "weekly_pub": false,
+   "state": "unavailable",
+   "usable": false,
+   "sources": 0
+  },
+  "kr3y": {
+   "id": "kr3y",
+   "name": "국고채 3년",
+   "group": "rate",
+   "source": "한국은행 경제통계시스템(ECOS) 817Y002(국고채 3년)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "%",
+   "note": "",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.02499999999999991,
+    "w1": 0.05600000000000005,
+    "m1": 0.027000000000000135,
+    "ytd": 0.7880000000000003
+   },
+   "trend": {
+    "dir": "neutral",
+    "pct": 0.9118602761982129,
+    "level": "높음"
+   },
+   "value": 3.741
+  },
+  "kr10y": {
+   "id": "kr10y",
+   "name": "국고채 10년",
+   "group": "rate",
+   "source": "한국은행 경제통계시스템(ECOS) 817Y002(국고채 10년)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "%",
+   "note": "",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.027000000000000135,
+    "w1": 0.09699999999999998,
+    "m1": -0.039000000000000146,
+    "ytd": 0.544
+   },
+   "trend": {
+    "dir": "neutral",
+    "pct": 0.9147034930950447,
+    "level": "높음"
+   },
+   "value": 3.929
+  },
+  "cd91": {
+   "id": "cd91",
+   "name": "CD 91일",
+   "group": "rate",
+   "source": "한국은행 경제통계시스템(ECOS) 817Y002(CD 91일)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "%",
+   "note": "",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": 0.0,
+    "w1": 0.010000000000000231,
+    "m1": 0.07000000000000028,
+    "ytd": 0.6000000000000001
+   },
+   "trend": {
+    "dir": "up",
+    "pct": 0.7904142973192526,
+    "level": "높음"
+   },
+   "value": 3.41
+  },
+  "us2y": {
+   "id": "us2y",
+   "name": "미국 2년",
+   "group": "rate",
+   "source": "미 연준 H.15 DGS2(FRED 경유)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "%",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-03",
+   "lag": 1,
+   "state": "failed",
+   "usable": false,
+   "sources": 2,
+   "cross_source": "미 재무부 Daily Treasury Par Yield(2 Yr)",
+   "chg": {},
+   "value": 4.86
+  },
+  "us10y": {
+   "id": "us10y",
+   "name": "미국 10년",
+   "group": "rate",
+   "source": "미 연준 H.15 DGS10(FRED 경유)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "%",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-03",
+   "lag": 1,
+   "state": "failed",
+   "usable": false,
+   "sources": 2,
+   "cross_source": "미 재무부 Daily Treasury Par Yield(10 Yr)",
+   "chg": {},
+   "value": 5.08
+  },
+  "us3m": {
+   "id": "us3m",
+   "name": "미국 3개월",
+   "group": "rate",
+   "source": "미 연준 H.15 DTB3(FRED 경유)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "%",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-03",
+   "lag": 1,
+   "state": "failed",
+   "usable": false,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {},
+   "value": 4.22
+  },
+  "usdkrw": {
+   "id": "usdkrw",
+   "name": "원/달러",
+   "group": "fx",
+   "source": "한국은행 경제통계시스템(ECOS) 731Y001(매매기준율)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "원",
+   "note": "",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.003845863811175576,
+    "w1": -0.016161465703433464,
+    "m1": -0.015061139278258362,
+    "ytd": -0.07937835389225734
+   },
+   "trend": {
+    "dir": "down",
+    "pct": 0.6563769293257514,
+    "level": "보통"
+   },
+   "value": 1321.0
+  },
+  "jpykrw": {
+   "id": "jpykrw",
+   "name": "원/엔(100엔)",
+   "group": "fx",
+   "source": "한국은행 경제통계시스템(ECOS) 731Y001(매매기준율)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "원",
+   "note": "",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.004776683962950501,
+    "w1": -0.026158135120707082,
+    "m1": -0.02871611628429782,
+    "ytd": -0.10541285703388081
+   },
+   "trend": {
+    "dir": "down",
+    "pct": 0.00040617384240454913,
+    "level": "낮음"
+   },
+   "value": 820.9
+  },
+  "cnykrw": {
+   "id": "cnykrw",
+   "name": "원/위안",
+   "group": "fx",
+   "source": "한국은행 경제통계시스템(ECOS) 731Y001(매매기준율)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "원",
+   "note": "",
+   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": -0.0036672360092433465,
+    "w1": -0.015389961773320748,
+    "m1": -0.015292190060076427,
+    "ytd": -0.031402617698769175
+   },
+   "trend": {
+    "dir": "down",
+    "pct": 0.8549959382615759,
+    "level": "높음"
+   },
+   "value": 198.33
+  },
+  "dollar": {
+   "id": "dollar",
+   "name": "달러지수(연준 광의)",
+   "group": "fx",
+   "source": "미 연준 H.10 DTWEXBGS(FRED 경유, ICE DXY와 다른 지수)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": true,
+   "as_of": "2026-11-27",
+   "lag": 9,
+   "state": "failed",
+   "usable": false,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {},
+   "value": 123.9881
+  },
+  "wti": {
+   "id": "wti",
+   "name": "WTI 유가",
+   "group": "commodity",
+   "source": "미 에너지정보청(EIA) DCOILWTICO(FRED 경유)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "달러",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": true,
+   "as_of": "2026-12-01",
+   "lag": 5,
+   "state": "failed",
+   "usable": false,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {},
+   "value": 86.72
+  },
+  "gold": {
+   "id": "gold",
+   "name": "금",
+   "group": "commodity",
+   "source": "KRX 금시장(승인 전)",
+   "publish_value": true,
+   "publish_change": true,
+   "unit": "",
+   "note": "준비 중 — KRX 일반상품 Open API 이용 승인 전",
+   "fetched_at": null,
+   "weekly_pub": false,
+   "state": "unavailable",
+   "usable": false,
+   "sources": 0
+  },
+  "vix": {
+   "id": "vix",
+   "name": "VIX",
+   "group": "vol",
+   "source": "Chicago Board Options Exchange, CBOE Volatility Index: VIX(FRED 경유)",
+   "publish_value": false,
+   "publish_change": true,
+   "unit": "",
+   "note": "",
+   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "weekly_pub": false,
+   "as_of": "2026-12-03",
+   "lag": 1,
+   "state": "failed",
+   "usable": false,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {}
+  }
+ }
+}

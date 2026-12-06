@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>방법론·출처 · TRL Pension</title>
+<meta name="description" content="글로벌 시황 국면, 연금 편입 ETF, IRP 연구용 모델 포트폴리오 — 무료 공식 자료로 계산한 사실 정보">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="top"><div class="wrap top-in">
+<a class="logo" href="../index.html">TRL<span class="dot">.</span> <b>Pension</b></a>
+<nav><a href="../market/index.html">시황</a><a href="../etf/index.html">ETF</a><a href="../model/index.html">모델</a><a href="../methodology/index.html" class=on>방법론</a><a href="../notice/index.html">고지</a></nav>
+</div></header>
+<div class="band" id="band" data-generated="2026-12-06T23:33:25+09:00"><div class="wrap">
+데이터 기준: 2026-12-06 23:33 KST · 다음 갱신 예정: 매일 08:00 · 19:00 KST <span class="badge late">지연</span>
+<span id="band-old" hidden class="badge late">오래된 화면</span>
+<div class="band-msg">일부 자료 갱신이 늦어지고 있습니다(S&amp;P500, 나스닥100, 미국 2년, 미국 10년, 미국 3개월, 달러지수(연준 광의), WTI 유가, VIX). 해당 값은 기준일을 함께 표시하고 국면 계산에서 뺐습니다.</div></div></div>
+<main class="wrap">
+
+<h1>방법론·출처 <span class="small">방법론 버전 v0.2 · 개정일 2026-12-06</span></h1>
+<section><h2>국면 판정</h2><div class="card"><ul>
+<li>대상: 지수 일별 종가(펀드 기준가 아님). 지수마다 따로 판정합니다.</li>
+<li>상승: 종가가 200일선 위 · 60일선 위 · 60일선 기울기 0 이상 · 20일선 위(4가지 모두). 하락: 4가지 모두 반대. 나머지는 중립. 200일선 아래에서는 상승 판정이 나오지 않습니다.</li>
+<li>60일선 기울기 = 오늘 60일선 − 5영업일 전 60일선. 5일선은 표시만 하고 판정에 쓰지 않습니다.</li>
+<li>판정은 주 1회(주 마지막 영업일 종가), 새 국면이 연속 2회 이어져야 바뀝니다. 전환 뒤 20영업일 안에는 다시 바꾸지 않습니다.</li>
+<li>위험 축소는 빠르게: 20·60·200일선 아래 + 60일선 기울기 하락이 동시에 나오면 다음 판단일에 바로 하락. 확대는 하락→중립→상승 한 단계씩.</li>
+<li>'오늘 원판정'은 당일 종가로 4가지 조건만 본 값이며 확정 국면이 아닙니다.</li>
+</ul></div></section>
+<section><h2>금리·환율·원자재·변동성</h2><div class="card"><ul>
+<li>방향: 값이 60일선 위 + 60일선 기울기 0 이상 + 20일선 위 = 상승 추세, 모두 반대 = 하락 추세, 나머지 중립.</li>
+<li>수준: 과거 10년 일별 분포 안 위치. 상위 30% = 높음, 하위 30% = 낮음.</li>
+<li>위험 경고(변동성·달러 강세·장단기 역전·유가 급등)는 표시만 하고 국면 판정·모델 비중에는 쓰지 않습니다.</li>
+</ul></div></section>
+<section><h2>등락률</h2><div class="card"><ul>
+<li>1일 = 직전 관측일 대비, 1주·1개월 = 7일·1개월 전 이하 마지막 관측 대비, 연초 대비 = 전년 마지막 관측 대비. 금리는 %p 차이(bp)로 표시합니다.</li>
+<li>지수 등락률은 가격지수 기준(배당 제외)입니다. S&amp;P500·나스닥100 등락률은 권리자 허락 회신 전이라 싣지 않습니다.</li>
+</ul></div></section>
+<section><h2>지연·실패 처리</h2><div class="card"><ul>
+<li>허용 지연: 일별 지표는 해당 시장 2영업일, 주 1회 공개 지표는 10달력일. 넘으면 '지연'으로 표시하고 국면·경고 계산에서 뺍니다(공휴일은 영업일 계산에 반영하지 않아 휴장 직후 지연이 하루 늦게 표시될 수 있습니다).</li>
+<li>수집에 실패하면 이전 값을 최신처럼 보여 주지 않습니다: '지연 · 수집 실패'와 마지막 확인 시각을 표시하고, 값은 흐리게, 변화·국면은 보여 주지 않습니다.</li>
+<li>2번째 출처가 있는 지표(미국 2·10년: 미 재무부, 원/달러: 연준 H.10 — FRED 경유)는 최근 20개 겹친 날을 대조해 맞으면 '2곳 대조', 다르면 계산에서 뺍니다.</li>
+<li>연금 상품 허용 지연(공개 예정 화면용): ETF 1 · 국내 펀드 2 · 해외 펀드 3 · 변액 3 영업일.</li>
+</ul></div></section>
+<section><h2>출처 목록</h2>
+<div class="tbl"><table><thead><tr><th>지표</th><th>출처</th><th>주기</th><th>공개 표시</th></tr></thead><tbody><tr><th>코스피</th><td>한국은행 ECOS 802Y001(원천: 한국거래소)</td><td>일별</td><td>원값 비공개(국면·등락률만)</td></tr><tr><th>코스닥</th><td>한국은행 ECOS 802Y001(원천: 한국거래소)</td><td>일별</td><td>원값 비공개(국면·등락률만)</td></tr><tr><th>S&amp;P500</th><td>S&amp;P Dow Jones Indices, S&amp;P 500(FRED 경유)</td><td>일별</td><td>원값·등락률 비공개(국면만, 권리자 허락 대기)</td></tr><tr><th>나스닥100</th><td>Nasdaq, NASDAQ-100(FRED 경유)</td><td>일별</td><td>원값·등락률 비공개(국면만, 권리자 허락 대기)</td></tr><tr><th>코스피200</th><td>KRX Open API(승인 전)</td><td>일별</td><td>준비 중</td></tr><tr><th>국고채 3년</th><td>한국은행 경제통계시스템(ECOS) 817Y002(국고채 3년)</td><td>일별</td><td>값 표시</td></tr><tr><th>국고채 10년</th><td>한국은행 경제통계시스템(ECOS) 817Y002(국고채 10년)</td><td>일별</td><td>값 표시</td></tr><tr><th>CD 91일</th><td>한국은행 경제통계시스템(ECOS) 817Y002(CD 91일)</td><td>일별</td><td>값 표시</td></tr><tr><th>미국 2년</th><td>미 연준 H.15 DGS2(FRED 경유)</td><td>일별</td><td>값 표시</td></tr><tr><th>미국 10년</th><td>미 연준 H.15 DGS10(FRED 경유)</td><td>일별</td><td>값 표시</td></tr><tr><th>미국 3개월</th><td>미 연준 H.15 DTB3(FRED 경유)</td><td>일별</td><td>값 표시</td></tr><tr><th>원/달러</th><td>한국은행 경제통계시스템(ECOS) 731Y001(매매기준율)</td><td>일별</td><td>값 표시</td></tr><tr><th>원/엔(100엔)</th><td>한국은행 경제통계시스템(ECOS) 731Y001(매매기준율)</td><td>일별</td><td>값 표시</td></tr><tr><th>원/위안</th><td>한국은행 경제통계시스템(ECOS) 731Y001(매매기준율)</td><td>일별</td><td>값 표시</td></tr><tr><th>달러지수(연준 광의)</th><td>미 연준 H.10 DTWEXBGS(FRED 경유, ICE DXY와 다른 지수)</td><td>주 1회 공개</td><td>값 표시</td></tr><tr><th>WTI 유가</th><td>미 에너지정보청(EIA) DCOILWTICO(FRED 경유)</td><td>주 1회 공개</td><td>값 표시</td></tr><tr><th>금</th><td>KRX 금시장(승인 전)</td><td>일별</td><td>준비 중</td></tr><tr><th>VIX</th><td>Chicago Board Options Exchange, CBOE Volatility Index: VIX(FRED 경유)</td><td>일별</td><td>원값 비공개(국면·등락률만)</td></tr></tbody></table></div>
+<p class="small">무료 공식 출처만 씁니다. 같은 원천을 다른 경로로 받은 것은 2곳으로 세지 않습니다. '(FRED 경유)'는 원출처 자료를 세인트루이스 연준 FRED API로 받았다는 뜻입니다.</p></section>
+<section><h2>버전</h2><div class="tbl"><table><thead><tr><th>버전</th><th>개정일</th><th>내용</th></tr></thead><tbody>
+<tr><td>v0.2</td><td>2026-12-06</td><td>글로벌 시황 지표·국면 표시·위험 경고(표시만)·지역 비율 국내 30·미국 70 · 첫 공개 범위</td></tr>
+<tr><td>v0.1</td><td>2026-12-01</td><td>국면 판정·비중 A·채권 단계·리밸런싱 규칙</td></tr>
+</tbody></table></div></section>
+<section><h2>데이터 가공·출처 표시</h2><div class="card"><p>등락률·국면·방향·분포 위치·위험 경고는 TRL이 아래 출처의 원자료를 가공해 계산한 값(TRL 가공)이며, 각 기관의 공식 값이 아닙니다. 지수 값은 지수 회사의 이용 조건 때문에 싣지 않습니다.</p><p class="small">This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html">FRED API 이용약관</a></p></div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>TRL은 투자자문업·투자일임업 등록과 유사투자자문업 신고를 하지 않았습니다. 이 사이트는 누구에게나 같은 내용을 보여 주는 무료 정보이며, 개인별 투자 상담·상품 권유를 하지 않습니다. 과거 수치와 백테스트는 미래 수익을 보장하지 않습니다.</p>
+<p><a href="../notice/index.html">고지 전문</a> · <a href="https://trlab.net/terms.html">이용약관</a> · 문의 ingforme@naver.com · TRL 조영근 트렌드 리서치 랩</p>
+<p class="small">문의 메일로는 개인별 투자 상담, 상품 추천, 계좌·포트폴리오 진단에 답하지 않습니다.</p>
+<p class="small">회원가입·개인정보 수집 없음 · 방문 집계 없음</p>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('band');var g=Date.parse(b.getAttribute('data-generated'));
+var age=Date.now()-g;
+if(!isNaN(g)&&age>36*3600*1000){document.getElementById('band-old').hidden=false;
+var m=document.createElement('div');m.className='band-msg';
+m.textContent='오늘 자료 갱신이 늦어지고 있습니다. 아래 값은 '+b.getAttribute('data-generated').slice(0,16).replace('T',' ')+' KST 기준입니다.';
+b.firstElementChild.appendChild(m);}})();
+</script>
+</body></html>
