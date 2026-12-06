@@ -1,22 +1,17 @@
 {
- "generated_at": "2026-12-06T23:33:41+09:00",
- "collected_at": "2026-12-06T23:33:25+09:00",
+ "generated_at": "2026-12-07T00:44:34+09:00",
+ "collected_at": "2026-12-07T00:44:06+09:00",
  "overall": "partial",
  "delayed": [
   "S&P500",
   "나스닥100",
-  "미국 2년",
-  "미국 10년",
-  "미국 3개월",
-  "달러지수(연준 광의)",
-  "WTI 유가",
-  "VIX"
+  "달러지수(연준 광의)"
  ],
  "warnings": [
   {
    "name": "변동성 경고",
    "rule": "VIX 상승 추세 + 10년 분포 상위 30%",
-   "on": null
+   "on": false
   },
   {
    "name": "달러 강세 경고",
@@ -26,12 +21,12 @@
   {
    "name": "장단기 금리 역전",
    "rule": "미국 10년 − 2년 < 0",
-   "on": null
+   "on": false
   },
   {
    "name": "유가 급등",
    "rule": "WTI 상승 추세 + 10년 분포 상위 30%",
-   "on": null
+   "on": false
   }
  ],
  "model": {
@@ -45,7 +40,7 @@
   },
   "stages": {
    "KR": 3,
-   "US": null
+   "US": 1
   },
   "ok": false,
   "weights": null
@@ -60,7 +55,7 @@
    "publish_change": true,
    "unit": "",
    "note": "국내 국면 판정 지수. 코스피200은 KRX Open API 승인 전이라 코스피로 대신 표시",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -458,7 +453,7 @@
    "publish_change": true,
    "unit": "",
    "note": "표시용",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -994,7 +989,7 @@
    "publish_change": true,
    "unit": "%",
    "note": "",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -1024,7 +1019,7 @@
    "publish_change": true,
    "unit": "%",
    "note": "",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -1054,7 +1049,7 @@
    "publish_change": true,
    "unit": "%",
    "note": "",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -1079,61 +1074,91 @@
    "id": "us2y",
    "name": "미국 2년",
    "group": "rate",
-   "source": "미 연준 H.15 DGS2(FRED 경유)",
+   "source": "미 재무부 Daily Treasury Par Yield Curve(2 Yr)",
    "publish_value": true,
    "publish_change": true,
    "unit": "%",
    "note": "",
-   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-03",
    "lag": 1,
-   "state": "failed",
-   "usable": false,
-   "sources": 2,
-   "cross_source": "미 재무부 Daily Treasury Par Yield(2 Yr)",
-   "chg": {},
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": 0.0,
+    "w1": 0.25,
+    "m1": 0.25,
+    "ytd": 1.3900000000000001
+   },
+   "trend": {
+    "dir": "up",
+    "pct": 0.9531812725090036,
+    "level": "높음"
+   },
    "value": 4.86
   },
   "us10y": {
    "id": "us10y",
    "name": "미국 10년",
    "group": "rate",
-   "source": "미 연준 H.15 DGS10(FRED 경유)",
+   "source": "미 재무부 Daily Treasury Par Yield Curve(10 Yr)",
    "publish_value": true,
    "publish_change": true,
    "unit": "%",
    "note": "",
-   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-03",
    "lag": 1,
-   "state": "failed",
-   "usable": false,
-   "sources": 2,
-   "cross_source": "미 재무부 Daily Treasury Par Yield(10 Yr)",
-   "chg": {},
+   "state": "ok",
+   "usable": true,
+   "sources": 1,
+   "cross_source": null,
+   "chg": {
+    "d1": 0.009999999999999787,
+    "w1": 0.23000000000000043,
+    "m1": 0.1299999999999999,
+    "ytd": 0.9000000000000004
+   },
+   "trend": {
+    "dir": "up",
+    "pct": 0.9903961584633854,
+    "level": "높음"
+   },
    "value": 5.08
   },
   "us3m": {
    "id": "us3m",
    "name": "미국 3개월",
    "group": "rate",
-   "source": "미 연준 H.15 DTB3(FRED 경유)",
+   "source": "미 재무부 Daily Treasury Par Yield Curve(3 Mo)",
    "publish_value": true,
    "publish_change": true,
    "unit": "%",
    "note": "",
-   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-03",
    "lag": 1,
-   "state": "failed",
-   "usable": false,
+   "state": "ok",
+   "usable": true,
    "sources": 1,
    "cross_source": null,
-   "chg": {},
-   "value": 4.22
+   "chg": {
+    "d1": 0.009999999999999787,
+    "w1": 0.0,
+    "m1": 0.1299999999999999,
+    "ytd": 0.6699999999999999
+   },
+   "trend": {
+    "dir": "up",
+    "pct": 0.7611044417767107,
+    "level": "높음"
+   },
+   "value": 4.34
   },
   "usdkrw": {
    "id": "usdkrw",
@@ -1144,7 +1169,7 @@
    "publish_change": true,
    "unit": "원",
    "note": "",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -1174,7 +1199,7 @@
    "publish_change": true,
    "unit": "원",
    "note": "",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -1204,7 +1229,7 @@
    "publish_change": true,
    "unit": "원",
    "note": "",
-   "fetched_at": "2026-12-06T23:33:25+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
    "as_of": "2026-12-04",
    "lag": 0,
@@ -1249,20 +1274,30 @@
    "id": "wti",
    "name": "WTI 유가",
    "group": "commodity",
-   "source": "미 에너지정보청(EIA) DCOILWTICO(FRED 경유)",
+   "source": "미 에너지정보청(EIA) Cushing WTI 현물 일별(RWTC)",
    "publish_value": true,
    "publish_change": true,
    "unit": "달러",
    "note": "",
-   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": true,
    "as_of": "2026-12-01",
    "lag": 5,
-   "state": "failed",
-   "usable": false,
+   "state": "ok",
+   "usable": true,
    "sources": 1,
    "cross_source": null,
-   "chg": {},
+   "chg": {
+    "d1": 0.04772260480850554,
+    "w1": 0.054474708171206254,
+    "m1": -0.19375232428412048,
+    "ytd": 0.5144952846664339
+   },
+   "trend": {
+    "dir": "down",
+    "pct": 0.8643457382953181,
+    "level": "높음"
+   },
    "value": 86.72
   },
   "gold": {
@@ -1284,20 +1319,31 @@
    "id": "vix",
    "name": "VIX",
    "group": "vol",
-   "source": "Chicago Board Options Exchange, CBOE Volatility Index: VIX(FRED 경유)",
+   "source": "Cboe VIX 일별 이력(VIX_History.csv, 원값 비공개)",
    "publish_value": false,
    "publish_change": true,
    "unit": "",
    "note": "",
-   "fetched_at": "2026-12-06T22:32:50+09:00",
+   "fetched_at": "2026-12-07T00:44:06+09:00",
    "weekly_pub": false,
-   "as_of": "2026-12-03",
-   "lag": 1,
-   "state": "failed",
-   "usable": false,
+   "as_of": "2026-12-04",
+   "lag": 0,
+   "state": "ok",
+   "usable": true,
    "sources": 1,
    "cross_source": null,
-   "chg": {}
+   "chg": {
+    "d1": 0.17388949079089921,
+    "w1": -0.08987820243595113,
+    "m1": 0.3046357615894042,
+    "ytd": 0.4494983277591975
+   },
+   "trend": {
+    "dir": "neutral",
+    "pct": 0.7566718995290423,
+    "level": "높음"
+   },
+   "range_pos": 0.3657448706512043
   }
  }
 }
