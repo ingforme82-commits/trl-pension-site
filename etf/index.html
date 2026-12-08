@@ -93,6 +93,18 @@
 .pension-etf details.review .row{border-color:#d6e4e6}
 .pension-etf .metrics{gap:16px}}
 
+.pension-etf .controls{gap:12px 16px;box-shadow:0 4px 18px #153b4512}
+.pension-etf .theme-control{display:flex;align-items:center;gap:8px}
+.pension-etf .theme-control select{min-height:40px;padding:6px 10px;border:1px solid #a6bbbf;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.pension-etf .filter-summary{width:100%;color:var(--muted);font-size:.82rem;margin:0}
+.pension-etf .clear-filters{background:#fff;border:1px solid var(--line)}
+.pension-etf .fund,.pension-etf .weight{min-width:0;overflow-wrap:anywhere}
+.pension-etf .row:hover{background:#f4faf9}
+@media(max-width:680px){
+  .pension-etf .theme-control{width:100%}
+  .pension-etf .theme-control select{min-width:0;flex:1}
+  .pension-etf .clear-filters{margin-left:auto}
+}
 </style>
 <div class="pension-etf">
   <section class="hero" aria-labelledby="title">
@@ -105,13 +117,15 @@
     </div>
   </section>
   <section class="controls" aria-label="ETF 필터">
-    <div><label for="theme-filter">섹터</label> <select id="theme-filter"><option value="all">전체</option><option value="ai">앤트로픽 · AI 소프트웨어</option><option value="space">스페이스X · 우주항공</option><option value="health">일라이 릴리 · 헬스케어</option><option value="chip">엔비디아 · 반도체</option></select></div>
+    <div class="theme-control"><label for="theme-filter">섹터</label> <select id="theme-filter"><option value="all">전체</option><option value="core">미국 대표지수</option><option value="bond">단기채</option><option value="dividend">배당성장</option><option value="power">전력 인프라</option><option value="ai">앤트로픽 · AI 소프트웨어</option><option value="space">스페이스X · 우주항공</option><option value="health">일라이 릴리 · 헬스케어</option><option value="chip">엔비디아 · 반도체</option></select></div>
     <div class="filters" role="group" aria-label="계좌 유형">
       <button class="chip" type="button" data-mode="all" aria-pressed="true">전체</button>
       <button class="chip" type="button" data-mode="dc" aria-pressed="false">DC</button>
       <button class="chip" type="button" data-mode="irp" aria-pressed="false">IRP</button>
     </div>
     <div class="search"><label for="lookup">ETF 검색</label><input type="search" id="lookup" placeholder="상품명·종목코드·기업명" autocomplete="off"></div>
+    <button class="chip clear-filters" id="clear-filters" type="button">초기화</button>
+    <p class="filter-summary" id="filter-summary" role="status"></p>
   </section>
   <section class="block" aria-labelledby="confirmedLabel">
     <div class="block-head"><h2 id="confirmedLabel">취급·타취급</h2><p id="filterNote" class="note" role="status" aria-live="polite"></p></div>
@@ -225,6 +239,58 @@
       "irp": {}
     },
     "basis": "상품 전략 확인 · 최신 비중 미확인"
+  },
+  {
+    "code": "379800",
+    "name": "KODEX 미국S&P500",
+    "theme": "core",
+    "keywords": "미국 대형주 광범위 주가지수 S&P500",
+    "weight": null,
+    "weightDate": null,
+    "terms": {
+      "dc": {},
+      "irp": {}
+    },
+    "basis": "상위 종목 쏠림 · 환노출 · 추적 차이"
+  },
+  {
+    "code": "153130",
+    "name": "KODEX 단기채권",
+    "theme": "bond",
+    "keywords": "단기채 국공채 채권 완충",
+    "weight": null,
+    "weightDate": null,
+    "terms": {
+      "dc": {},
+      "irp": {}
+    },
+    "basis": "듀레이션 · 신용등급 · 매매 스프레드"
+  },
+  {
+    "code": "489250",
+    "name": "KODEX 미국배당다우존스",
+    "theme": "dividend",
+    "keywords": "배당성장 배당 다우존스",
+    "weight": null,
+    "weightDate": null,
+    "terms": {
+      "dc": {},
+      "irp": {}
+    },
+    "basis": "배당 지속성 · 업종 구성 · 총수익률"
+  },
+  {
+    "code": "487230",
+    "name": "KODEX 미국AI전력핵심인프라",
+    "theme": "power",
+    "keywords": "전력망 전력 인프라 데이터센터",
+    "weight": null,
+    "weightDate": null,
+    "terms": {
+      "dc": {},
+      "irp": {}
+    },
+    "basis": "전력 수주 · 투자 집행 · AI 종목 중복"
   }
 ]
 </script>
@@ -234,6 +300,7 @@
 const root = document.currentScript.closest(".pension-etf");
 const $$=q=>root.querySelector(q);
 const rows=JSON.parse($$("#pension-data").textContent);
+const filters=[...root.querySelectorAll("[data-mode]")];
 const labels={yes:"취급",peer:"타취급",unknown:"미확인",no:"미취급"};
 const formatDate=d=>d.replaceAll("-",".");
 const accountKeys=["dc","irp"];
@@ -286,6 +353,7 @@ function render(){
   const sort=(a,b)=>tier(b)-tier(a)||(b.weightDate||"").localeCompare(a.weightDate||"")||(b.weight??-1)-(a.weight??-1)||a.code.localeCompare(b.code);
   const confirmed=visible.filter(row=>tier(row)>0).sort(sort);
   const pending=visible.filter(row=>tier(row)===0).sort(sort);
+  $$("#filter-summary").textContent="검색 결과 "+visible.length+"종 · 취급 근거 확인 "+confirmed.length+"종 · 추가 확인 "+pending.length+"종";
   const counts=visible.reduce((acc,row)=>(acc[tier(row)]++,acc),[0,0,0]);
   $$("#yesCount").textContent=counts[2]+"종";
   $$("#peerCount").textContent=counts[1]+"종";
@@ -296,17 +364,31 @@ function render(){
   addRows("#review",pending,"검토 목록에 일치하는 종목이 없습니다.");
 
 }
-root.querySelectorAll(".chip").forEach(button=>button.addEventListener("click",()=>{
-  mode=button.dataset.mode;root.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render();
+function setMode(next) {
+  mode=next;
+  filters.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.mode===mode)));
+}
+filters.forEach(button=>button.addEventListener("click",()=>{
+  setMode(button.dataset.mode);
+  render();
 }));
-$$("#lookup").addEventListener("input",render);
-$$("#theme-filter").addEventListener("change",render);
+function showFilteredResults() {
+  $$("#reviewPanel").open=Boolean($$("#lookup").value.trim() || $$("#theme-filter").value!=="all");
+  render();
+}
+$$("#lookup").addEventListener("input",showFilteredResults);
+$$("#theme-filter").addEventListener("change",showFilteredResults);
+$$("#clear-filters").addEventListener("click",()=>{
+  $$("#lookup").value="";
+  $$("#theme-filter").value="all";
+  setMode("all");
+  showFilteredResults();
+  $$("#lookup").focus();
+});
 render();
 })();
 </script>
 </div>
-
-
 
 <h1>연금 편입 ETF 수익률·추세 상위 <span class="badge prep">준비 중</span></h1>
 <div class="card">
