@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연금 적립 예시 · TRL Pension</title>
+<meta name="description" content="퇴직연금 ETF 섹터 관찰, DC·IRP 취급 정보, 3년·5년 적립 예시">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="top"><div class="wrap top-in">
+<a class="logo" href="../index.html">TRL<span class="dot">.</span> <b>Pension</b></a>
+<nav><a href="../etf/index.html">ETF</a><a href="../plan/index.html" class=on>적립 예시</a><a href="../market/index.html">시황</a><a href="../notice/index.html">고지</a></nav>
+</div></header>
+<div class="band" id="band" data-generated="2026-12-07T00:44:06+09:00"><div class="wrap">
+데이터 기준: 2026-12-07 00:44 KST · 다음 갱신 예정: 매일 08:00 · 19:00 KST <span class="badge late">지연</span>
+<span id="band-old" hidden class="badge late">오래된 화면</span>
+<div class="band-msg">일부 자료 갱신이 늦어지고 있습니다(S&amp;P500, 나스닥100, 달러지수(연준 광의)). 해당 값은 기준일을 함께 표시하고 국면 계산에서 뺐습니다.</div></div></div>
+<main class="wrap">
+<style>
+.pension-plan .plan-form{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.pension-plan select{font:inherit;padding:.4rem;max-width:100%}
+.pension-plan .plan-table{overflow-x:auto}
+.pension-plan th,.pension-plan td{padding:.5rem;text-align:left}
+.pension-plan .plan-result{font-variant-numeric:tabular-nums}
+</style>
+<div class="pension-plan">
+<h1>연금 적립 계획 예시</h1>
+<p>연 900만 원을 넣는 경우 3년과 5년의 평가액, 운용손익, 연도별 세액공제를 비교합니다.</p>
+<section class="card" aria-labelledby="scenario-title">
+<h2 id="scenario-title">3년·5년 적립 시나리오</h2>
+<form class="plan-form">
+<label for="plan-rate">가정 연 수익률</label>
+<select id="plan-rate">
+<option value="-5">−5%</option><option value="0">0%</option>
+<option value="5" selected>+5%</option><option value="8">+8%</option>
+</select>
+</form>
+<div class="plan-table"><table class="plan-result">
+<thead><tr><th scope="col">기간</th><th scope="col">납입 원금</th><th scope="col">기말 평가액</th><th scope="col">운용손익</th></tr></thead>
+<tbody id="plan-results" aria-live="polite"></tbody></table></div>
+<p class="small">매년 말 900만 원 납입, 매년 같은 수익률을 적용합니다. 마지막 납입 직후 평가액이며, 수수료·인출세 및 세액공제금 재투자는 계산에서 제외합니다. 3년·5년은 적립 비교 기간입니다. 연금 수령 요건과 중도해지 과세는 별도로 적용됩니다.</p>
+<noscript><p>수익률을 바꾸려면 자바스크립트를 켜 주세요. 연 +5% 예시 평가액은 3년 2,837만 원, 5년 4,973만 원입니다.</p></noscript>
+</section>
+<section class="card" aria-labelledby="tax-title">
+<h2 id="tax-title">연금계좌 세액공제 예시</h2>
+<p>본인 납입액을 기준으로 연금저축은 연 600만 원, 퇴직연금계좌와 합산하면 연 900만 원까지 공제 대상입니다. 예를 들어 연금저축 600만 원과 IRP 300만 원으로 나눠 납입할 수 있습니다.</p>
+<div class="plan-table"><table>
+<thead><tr><th scope="col">소득세 공제율</th><th scope="col">연간</th><th scope="col">3년 합계</th><th scope="col">5년 합계</th></tr></thead>
+<tbody><tr><th scope="row">15%</th><td>135만 원</td><td>405만 원</td><td>675만 원</td></tr>
+<tr><th scope="row">12%</th><td>108만 원</td><td>324만 원</td><td>540만 원</td></tr></tbody>
+</table></div>
+<p class="small">15%는 종합소득금액 4,500만 원 이하, 근로소득만 있는 경우 총급여 5,500만 원 이하에 적용됩니다. 그 밖에는 12%입니다. 매년 공제 대상 900만 원, 동일 소득 구간과 공제율, 충분한 산출세액을 가정했습니다. 지방소득세 효과를 제외한 국세 기준이며 실제 환급액은 연말정산 결과에 따릅니다. <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030454707">소득세법 제59조의3</a></p>
+</section>
+<section class="card" aria-labelledby="list-title">
+<h2 id="list-title">ETF 관리 목록 예시</h2>
+<div class="plan-table"><table>
+<thead><tr><th scope="col">검토 순서</th><th scope="col">ETF 후보군</th><th scope="col">관리 항목</th></tr></thead>
+<tbody>
+<tr><td>1. 핵심</td><td>글로벌 또는 미국 광범위 주가지수형</td><td>지수 중복, 총비용, 추적 차이, 환헤지</td></tr>
+<tr><td>2. 완충</td><td>단기 국채·우량채, 단기자금형</td><td>듀레이션, 신용위험, 계좌별 편입 분류</td></tr>
+<tr><td>3. 테마 관찰</td><td>AI 소프트웨어·우주항공·헬스케어·반도체 ETF</td><td>구성 기준일, 편입 비중 변화, DC·IRP별 취급 및 재확인일</td></tr>
+</tbody></table></div>
+<p>분기마다 구성·비용·중복을 점검하고, 주문 전에는 선택한 계좌의 취급 여부와 한도를 확인합니다.</p>
+<p><a href="../etf/index.html">ETF 탭에서 종목명·코드 검색 및 DC·IRP 상태 보기</a></p>
+</section>
+</div>
+<script>
+(() => {
+  const input = document.getElementById("plan-rate");
+  const output = document.getElementById("plan-results");
+  const annual = 9000000;
+  const format = new Intl.NumberFormat("ko-KR", {maximumFractionDigits: 0});
+  const money = value => format.format(value / 10000) + "만 원";
+  function render() {
+    const rate = Number(input.value) / 100;
+    output.replaceChildren(...[3, 5].map(years => {
+      let balance = 0;
+      for (let year = 0; year < years; year++) balance = balance * (1 + rate) + annual;
+      const row = document.createElement("tr");
+      const principal = annual * years;
+      [years + "년", money(principal), money(balance), money(balance - principal)].forEach(text => {
+        const cell = document.createElement("td");
+        cell.textContent = text;
+        row.append(cell);
+      });
+      return row;
+    }));
+  }
+  input.addEventListener("change", render);
+  render();
+})();
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>TRL은 투자자문업·투자일임업 등록과 유사투자자문업 신고를 하지 않았습니다. 이 사이트는 누구에게나 같은 내용을 보여 주는 무료 정보이며, 개인별 투자 상담·상품 권유를 하지 않습니다. 과거 수치와 백테스트는 미래 수익을 보장하지 않습니다.</p>
+<p><a href="../notice/index.html">고지 전문</a> · <a href="https://trlab.net/terms.html">이용약관</a> · 문의 ingforme@naver.com · TRL 조영근 트렌드 리서치 랩</p>
+<p class="small">문의 메일로는 개인별 투자 상담, 상품 추천, 계좌·포트폴리오 진단에 답하지 않습니다.</p>
+<p class="small">회원가입·개인정보 수집 없음 · 방문 집계 없음</p>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('band');var g=Date.parse(b.getAttribute('data-generated'));
+var age=Date.now()-g;
+if(!isNaN(g)&&age>36*3600*1000){document.getElementById('band-old').hidden=false;
+var m=document.createElement('div');m.className='band-msg';
+m.textContent='오늘 자료 갱신이 늦어지고 있습니다. 아래 값은 '+b.getAttribute('data-generated').slice(0,16).replace('T',' ')+' KST 기준입니다.';
+b.firstElementChild.appendChild(m);}})();
+</script>
+</body></html>
