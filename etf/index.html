@@ -108,8 +108,9 @@
 </style>
 <div class="pension-etf">
   <section class="hero" aria-labelledby="title">
-    <h1 id="title">기업·섹터 ETF 관찰 목록</h1>
-    <p class="lead">퇴직연금 DC·IRP 취급 여부를 계좌별로 확인합니다.</p>
+    <h1 id="title">선정 기업 편입 ETF 비교</h1>
+    <p class="lead">앤트로픽·스페이스X·일라이 릴리·엔비디아의 보유 근거와 DC·IRP 취급 상태를 비교합니다.</p>
+    <p><a style="color:inherit" href="#downside-defense">하락장 방어 자산 보기 ↓</a></p>
     <div class="metrics">
       <div>취급<strong id="yesCount">—</strong></div>
       <div>타취급·이력<strong id="peerCount">—</strong></div>
@@ -117,7 +118,7 @@
     </div>
   </section>
   <section class="controls" aria-label="ETF 필터">
-    <div class="theme-control"><label for="theme-filter">섹터</label> <select id="theme-filter"><option value="all">전체</option><option value="core">미국 대표지수</option><option value="bond">단기채</option><option value="dividend">배당성장</option><option value="power">전력 인프라</option><option value="ai">앤트로픽 · AI 소프트웨어</option><option value="space">스페이스X · 우주항공</option><option value="health">일라이 릴리 · 헬스케어</option><option value="chip">엔비디아 · 반도체</option></select></div>
+    <div class="theme-control"><label for="theme-filter">관찰 기업</label> <select id="theme-filter"><option value="all">전체</option><option value="ai">앤트로픽 · AI 소프트웨어</option><option value="space">스페이스X · 우주항공</option><option value="health">일라이 릴리 · 헬스케어</option><option value="chip">엔비디아 · 반도체</option></select></div>
     <div class="filters" role="group" aria-label="계좌 유형">
       <button class="chip" type="button" data-mode="all" aria-pressed="true">전체</button>
       <button class="chip" type="button" data-mode="dc" aria-pressed="false">DC</button>
@@ -139,7 +140,7 @@
       <span><b class="status unknown">미확인</b> 확인 자료 부족</span>
       <span><b class="status no">미취급</b> 미취급 확인</span>
     </div>
-    <p class="fine">표시는 자료의 기준일에 따릅니다. 실제 매수 가능 여부는 본인 계좌에서 확인하세요. 편입 비중은 ETF 내 비중이며, 계좌의 투자 한도가 아닙니다.</p>
+    <p class="fine">표시된 비중은 해당 자료 기준일에 확인된 값입니다. 상품명이나 테마가 비슷해도 보유 근거가 확인된 ETF만 이 비교표에 넣습니다. 실제 매수 가능 여부는 본인 계좌에서 확인하세요. 편입 비중은 ETF 내 비중이며, 계좌의 투자 한도가 아닙니다.</p>
   </aside>
 <script id="pension-data" type="application/json">
 [
@@ -206,26 +207,26 @@
     "name": "KODEX 미국우주항공",
     "theme": "space",
     "keywords": "스페이스X SpaceX SPCX 우주항공 위성",
-    "weight": null,
-    "weightDate": null,
+    "weight": 25,
+    "weightDate": "2026-06-15",
     "terms": {
       "dc": {},
       "irp": {}
     },
-    "basis": "편입 발표 확인 · 최신 비중 미확인"
+    "basis": "편입 발표 당시 · 최신 비중 재확인 필요"
   },
   {
     "code": "476070",
     "name": "KODEX 글로벌비만치료제TOP2 Plus",
     "theme": "health",
     "keywords": "일라이 릴리 Eli Lilly LLY 헬스케어 비만치료제",
-    "weight": null,
-    "weightDate": null,
+    "weight": 26.8,
+    "weightDate": "2026-02-28",
     "terms": {
       "dc": {},
       "irp": {}
     },
-    "basis": "상품 전략 확인 · 최신 비중 미확인"
+    "basis": "월간 구성 자료 · 최신 비중 재확인 필요"
   },
   {
     "code": "483320",
@@ -238,59 +239,46 @@
       "dc": {},
       "irp": {}
     },
-    "basis": "상품 전략 확인 · 최신 비중 미확인"
+    "basis": "구성종목 자료에서 보유 확인 · 최신 비중 미확인"
   },
   {
-    "code": "379800",
-    "name": "KODEX 미국S&P500",
-    "theme": "core",
-    "keywords": "미국 대형주 광범위 주가지수 S&P500",
+    "code": "478150",
+    "name": "TIME 글로벌우주테크\u0026방산액티브",
+    "theme": "space",
+    "keywords": "스페이스X SpaceX SPCX 우주 위성",
     "weight": null,
     "weightDate": null,
+    "basis": "편입 발표 확인 · 최신 비중 미확인",
     "terms": {
       "dc": {},
       "irp": {}
-    },
-    "basis": "상위 종목 쏠림 · 환노출 · 추적 차이"
+    }
   },
   {
-    "code": "153130",
-    "name": "KODEX 단기채권",
-    "theme": "bond",
-    "keywords": "단기채 국공채 채권 완충",
-    "weight": null,
-    "weightDate": null,
+    "code": "476690",
+    "name": "TIGER 글로벌비만치료제TOP2Plus",
+    "theme": "health",
+    "keywords": "일라이 릴리 Eli Lilly LLY 헬스케어 비만",
+    "weight": 26.58,
+    "weightDate": "2025-07-31",
+    "basis": "월간 구성 자료 · 최신 비중 재확인 필요",
     "terms": {
       "dc": {},
       "irp": {}
-    },
-    "basis": "듀레이션 · 신용등급 · 매매 스프레드"
+    }
   },
   {
-    "code": "489250",
-    "name": "KODEX 미국배당다우존스",
-    "theme": "dividend",
-    "keywords": "배당성장 배당 다우존스",
-    "weight": null,
-    "weightDate": null,
+    "code": "390390",
+    "name": "KODEX 미국반도체",
+    "theme": "chip",
+    "keywords": "엔비디아 NVIDIA NVDA 반도체",
+    "weight": 19.66,
+    "weightDate": "2026-09-30",
+    "basis": "월간 구성 자료 · 최신 비중 재확인 필요",
     "terms": {
       "dc": {},
       "irp": {}
-    },
-    "basis": "배당 지속성 · 업종 구성 · 총수익률"
-  },
-  {
-    "code": "487230",
-    "name": "KODEX 미국AI전력핵심인프라",
-    "theme": "power",
-    "keywords": "전력망 전력 인프라 데이터센터",
-    "weight": null,
-    "weightDate": null,
-    "terms": {
-      "dc": {},
-      "irp": {}
-    },
-    "basis": "전력 수주 · 투자 집행 · AI 종목 중복"
+    }
   }
 ]
 </script>
@@ -389,6 +377,18 @@ render();
 })();
 </script>
 </div>
+<section class="card" id="downside-defense" aria-labelledby="downside-title">
+<h2 id="downside-title">하락장 방어 자산 · 대기자금</h2>
+<p>주식 급락으로 가까운 시기의 지출 재원이 흔들리지 않도록, 필요한 현금 시점부터 정하고 아래 후보군의 현금화 조건을 비교합니다.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th scope="col">유형</th><th scope="col">역할</th><th scope="col">확인할 위험</th></tr></thead>
+<tbody>
+<tr><th scope="row">MMF</th><td>단기금융상품을 담는 펀드. 대기자금 후보</td><td>환매 가능 시각과 지급일, 편입 단기물의 신용·유동성</td></tr>
+<tr><th scope="row">머니마켓 ETF</th><td>KODEX 머니마켓액티브 <code>488770</code></td><td>장중 호가 간격, 결제일, 기업어음·채권 신용위험</td></tr>
+<tr><th scope="row">단기채 ETF</th><td>KODEX 단기채권 <code>153130</code></td><td>듀레이션, 금리 상승 시 가격 하락, 현금화에 걸리는 시간</td></tr>
+</tbody></table></div>
+<p>MMF와 두 ETF 모두 원금 보장 상품이 아닙니다. ETF 두 종의 실제 DC·IRP 취급은 각각 미확인입니다. 계좌별 주문 가능 여부, 위험자산 분류, 인출 요건과 현금화 시점을 확인하세요.</p>
+</section>
 
 <h1>연금 편입 ETF 수익률·추세 상위 <span class="badge prep">준비 중</span></h1>
 <div class="card">
